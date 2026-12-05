@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://wae04vg3gb57"]
+
+[ext_resource type="PackedScene" uid="uid://bi06d3ewstjs1" path="res://assets/scenes/battlefield.tscn" id="1_u84gt"]
+[ext_resource type="Script" uid="uid://d04lvjwd2mu8d" path="res://assets/scenes/composite.gd" id="1_uui0o"]
+[ext_resource type="PackedScene" uid="uid://c3b11grsjnk23" path="res://assets/scenes/watch.tscn" id="2_jtiyv"]
+
+[node name="Composite" type="Control" unique_id=2113707859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uui0o")
+
+[node name="CenterPivot" type="Control" parent="." unique_id=732317087]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Battlefield" parent="CenterPivot" unique_id=610989364 instance=ExtResource("1_u84gt")]
+initial_polish_soldiers = 10
+initial_german_soldiers = 10
+
+[node name="TopRightPivot" type="Control" parent="." unique_id=1842676237]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="Watch" parent="TopRightPivot" unique_id=1361109081 instance=ExtResource("2_jtiyv")]
+layout_mode = 0
+offset_left = -74.0
+offset_right = -10.0
+size_flags_horizontal = 8
+size_flags_vertical = 4
+layout_direction = 2
+
+[node name="StartButtonAnchor" type="Control" parent="." unique_id=1583161410]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.75
+anchor_right = 0.5
+anchor_bottom = 0.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="StartButtonAnchor" unique_id=1583052050]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start simulation"
+
+[connection signal="pressed" from="StartButtonAnchor/Button" to="." method="_on_button_pressed"]

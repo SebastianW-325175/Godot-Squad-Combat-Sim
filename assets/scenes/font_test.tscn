@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyhyjyqrmn2cx"]
+
+[ext_resource type="FontFile" uid="uid://bkqlpbviieqvf" path="res://assets/scenes/antykwa_poltawskiego_8pt.png" id="1_w4uy1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xn83m"]
+font = ExtResource("1_w4uy1")
+
+[node name="FontTest" type="Node2D"]
+
+[node name="AntykwaPoltawskiego8pt" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Antykwa Poltawskiego 8pt
+ !\"#$%&'()*+,-./
+0123456789:;<=>?
+@ABCDEFGHIJKLMNO
+PqRSTUVWXYZ[\\]^_
+`abcdefghijklmno
+pqrstuvwxyz{|}-"
+label_settings = SubResource("LabelSettings_xn83m")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3ui76lx03h0k"]
+
+[ext_resource type="PackedScene" uid="uid://ex8qffojhfdf" path="res://assets/scenes/soldier.tscn" id="1_wu6lq"]
+[ext_resource type="Script" uid="uid://cuph1noejaya0" path="res://assets/scripts/weapons/generic_rifle.gd" id="2_wd7pa"]
+[ext_resource type="AnimationLibrary" uid="uid://bwyl7r3alkl0b" path="res://assets/animations/polish_soldier_animations.res" id="3_q2emi"]
+
+[sub_resource type="Resource" id="Resource_wd7pa"]
+script = ExtResource("2_wd7pa")
+metadata/_custom_type_script = "uid://cuph1noejaya0"
+
+[node name="Soldier" unique_id=1858041147 instance=ExtResource("1_wu6lq")]
+weapon = SubResource("Resource_wd7pa")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=830648776]
+libraries/action_animations = ExtResource("3_q2emi")

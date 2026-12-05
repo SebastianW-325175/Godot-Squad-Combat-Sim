@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://c3b11grsjnk23"]
+
+[ext_resource type="Texture2D" uid="uid://dumsvfimhxvmx" path="res://assets/textures/watch/base.png" id="1_2jlrv"]
+[ext_resource type="Script" uid="uid://deg7x2thnd0l6" path="res://assets/scenes/watch.gd" id="1_ujk1v"]
+[ext_resource type="Texture2D" uid="uid://tqeudbwokp0x" path="res://assets/textures/watch/second_arm.png" id="2_ujk1v"]
+[ext_resource type="Texture2D" uid="uid://ds6e2q4bwwihe" path="res://assets/textures/watch/minute_arm.png" id="3_wcm2b"]
+[ext_resource type="Texture2D" uid="uid://djmq4dyahtnae" path="res://assets/textures/watch/hour_arm.png" id="4_hiabw"]
+[ext_resource type="Texture2D" uid="uid://g5k8pqokouoy" path="res://assets/textures/watch/glare.png" id="5_ceubb"]
+[ext_resource type="FontFile" uid="uid://bkqlpbviieqvf" path="res://assets/scenes/antykwa_poltawskiego_8pt.png" id="7_wcm2b"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hiabw"]
+font = ExtResource("7_wcm2b")
+
+[node name="Watch" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_ujk1v")
+
+[node name="Base" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_2jlrv")
+
+[node name="SecondArm" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 35.0
+offset_right = 40.0
+offset_bottom = 51.0
+pivot_offset = Vector2(8, 8)
+texture = ExtResource("2_ujk1v")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="MinuteArm" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("3_wcm2b")
+
+[node name="HourArm" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("4_hiabw")
+
+[node name="Glare" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("5_ceubb")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 61.0
+offset_right = 64.0
+offset_bottom = 84.0
+text = "12:00:00"
+label_settings = SubResource("LabelSettings_hiabw")
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

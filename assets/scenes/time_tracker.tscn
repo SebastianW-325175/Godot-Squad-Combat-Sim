@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm8yy6jf4ia7t"]
+
+[ext_resource type="Script" uid="uid://beoas5jmmo1ei" path="res://assets/scenes/time_tracker.gd" id="1_rolwh"]
+
+[node name="TimeTracker" type="Node2D"]
+script = ExtResource("1_rolwh")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

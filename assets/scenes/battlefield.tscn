@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bi06d3ewstjs1"]
+
+[ext_resource type="Script" uid="uid://bkop6fs1xv03y" path="res://assets/scenes/battlefield.gd" id="1_5miul"]
+[ext_resource type="PackedScene" uid="uid://dm8yy6jf4ia7t" path="res://assets/scenes/time_tracker.tscn" id="2_tew8a"]
+
+[node name="Battlefield" type="Node2D" unique_id=1810872189]
+script = ExtResource("1_5miul")
+polish_task = 0
+german_task = 1
+metadata/_edit_horizontal_guides_ = [-134.0, -351.0]
+
+[node name="DeadzoneButton" type="Button" parent="." unique_id=784804298]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(480, 270)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TimeTracker" parent="." unique_id=223148763 instance=ExtResource("2_tew8a")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=831262561]
+
+[connection signal="pressed" from="DeadzoneButton" to="." method="_on_deadzone_button_pressed"]
+[connection signal="second_changed" from="TimeTracker" to="." method="_on_time_tracker_second_changed"]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://mtelxxk5xtb1"]
+
+[ext_resource type="Texture2D" uid="uid://cv3txtjardmhk" path="res://assets/textures/ui/soldier_selection.png" id="1_rjxam"]
+[ext_resource type="Script" uid="uid://crio24obiflns" path="res://assets/scenes/soldier_inspector.gd" id="1_sjxey"]
+[ext_resource type="Texture2D" uid="uid://ca5cjpy8d6gcv" path="res://assets/textures/ui/soldier_target.png" id="2_f388q"]
+[ext_resource type="FontFile" uid="uid://bkqlpbviieqvf" path="res://assets/scenes/antykwa_poltawskiego_8pt.png" id="2_sjxey"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r5sbb"]
+font = ExtResource("2_sjxey")
+
+[node name="SoldierInspector" type="Control" unique_id=406060248]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_sjxey")
+
+[node name="TargetBox" type="Sprite2D" parent="." unique_id=195799145]
+texture = ExtResource("2_f388q")
+
+[node name="SelectionBox" type="Sprite2D" parent="." unique_id=16239567]
+texture = ExtResource("1_rjxam")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1216059881]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -36.0
+offset_right = 52.0
+offset_bottom = 36.0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1372759044]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1792461561]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LabelSide" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1539395617]
+layout_mode = 2
+text = "Side: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelAction" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2029844337]
+layout_mode = 2
+text = "Action: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelTarget" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1754624628]
+layout_mode = 2
+text = "Target: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelWeapon" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=336173472]
+layout_mode = 2
+text = "Weapon: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelInitiative" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=307906099]
+layout_mode = 2
+text = "Initiative: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelCover" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=661360596]
+layout_mode = 2
+text = "Cover: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelHealth" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1086847968]
+layout_mode = 2
+text = "Health: "
+label_settings = SubResource("LabelSettings_r5sbb")
+
+[node name="LabelSuppression" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=66726029]
+layout_mode = 2
+text = "Suppresion: "
+label_settings = SubResource("LabelSettings_r5sbb")
